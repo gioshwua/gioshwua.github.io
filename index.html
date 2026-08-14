@@ -6,6 +6,12 @@
 <title>Kenneth Joshua Reaño — Automation Engineer</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0D13'/%3E%3Ccircle cx='16' cy='12' r='5' fill='%238B6BFF'/%3E%3Cline x1='16' y1='19' x2='16' y2='27' stroke='%238B6BFF' stroke-width='2' stroke-dasharray='3 3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://github.com">
+<link rel="preconnect" href="https://ghchart.rshah.org">
+<link rel="preconnect" href="https://streak-stats.demolab.com">
+<link rel="preconnect" href="https://abacus.jasoncameron.dev">
+<link rel="preconnect" href="https://ipapi.co">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -22,6 +28,7 @@
     --grey:#5C6376;
     --blue:#5B9DFF;
     --red:#FF6B6B;
+    --gold:#FFD54A;
     --radius:10px;
     --mono:'JetBrains Mono', monospace;
     --sans:'Inter', sans-serif;
@@ -216,6 +223,34 @@
   .badge.success .b-dot{background:var(--green); box-shadow:0 0 6px var(--green);}
   .badge.idle .b-dot{background:var(--amber);}
   .badge.archived .b-dot{background:var(--grey);}
+
+  /* ---------- CREDIBILITY BADGES (verified + gold highlight chips) ---------- */
+  .verified-badge{
+    display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px;
+    border-radius:50%; background:var(--blue); flex:0 0 auto; margin-left:8px; position:relative; top:-2px;
+    box-shadow:0 0 0 3px var(--violet-dim);
+  }
+  .verified-badge svg{width:11px; height:11px;}
+  .name-row{display:inline-flex; align-items:center;}
+  .cred-badges{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px;}
+  @media (max-width:900px){ .cred-badges{justify-content:center;} }
+  .cred-badge{
+    position:relative; display:inline-flex; align-items:center; gap:6px;
+    font-family:var(--mono); font-size:10.5px; padding:5px 11px; border-radius:20px;
+    border:1px solid #7a5c12; color:#3a2a04; background:linear-gradient(120deg,#e8b93a,#fff3b0,#e8b93a);
+    overflow:hidden; font-weight:600;
+  }
+  .cred-badge::after{
+    content:""; position:absolute; top:0; left:-60%; width:40%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.85), transparent);
+    animation:credShine 2.8s ease-in-out infinite;
+  }
+  @keyframes credShine{
+    0%{left:-60%;}
+    45%{left:130%;}
+    100%{left:130%;}
+  }
+  .cred-badge .cb-icon{font-size:11px;}
 
   /* ---------- HERO (full-width, two column) ---------- */
   .hero{padding-top:150px; position:relative; overflow:hidden;}
@@ -1086,19 +1121,29 @@
       <div class="hero-left">
         <a class="avatar-wrap" href="https://github.com/gioshwua" target="_blank" rel="noopener" aria-label="Kenneth's GitHub profile">
           <div class="avatar-inner">
-            <img class="avatar-base" src="https://github.com/gioshwua.png" alt="Kenneth Joshua Reaño" loading="lazy" onerror="this.style.display='none'">
-            <img class="avatar-edges" src="https://github.com/gioshwua.png" alt="" aria-hidden="true" loading="lazy" onerror="this.style.display='none'">
+            <img class="avatar-base" src="https://github.com/gioshwua.png?size=200" width="200" height="200" alt="Kenneth Joshua Reaño" loading="eager" fetchpriority="high" decoding="async" onerror="this.style.display='none'">
+            <img class="avatar-edges" src="https://github.com/gioshwua.png?size=200" width="200" height="200" alt="" aria-hidden="true" loading="lazy" decoding="async" onerror="this.style.display='none'">
           </div>
           <span class="avatar-ping"></span>
         </a>
         <span class="avatar-tag">// sketched from github.com/gioshwua</span>
 
-        <h1 style="margin-top:14px;">Kenneth Joshua <span class="accent">Reaño</span></h1>
+        <h1 style="margin-top:14px;">
+          <span class="name-row">Kenneth Joshua <span class="accent">Reaño</span><span class="verified-badge" title="Contact &amp; identity verified — see linked GitHub and LinkedIn below" tabindex="0"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2 14.5 4.5 18 4 18.5 7.5 21.5 9.5 20 12.8 21.5 16.1 18.5 18.1 18 21.6 14.5 21.1 12 23.6 9.5 21.1 6 21.6 5.5 18.1 2.5 16.1 4 12.8 2.5 9.5 5.5 7.5 6 4 9.5 4.5 12 2Z" fill="#fff"/><path d="M8.5 12.3 11 14.8 15.8 9.5" stroke="#5B9DFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </h1>
         <div class="role">
           <span>Full-Stack Web Developer</span>
           <span>Automation & AI Integration Specialist</span>
           <span>CRM Expert</span>
         </div>
+
+        <div class="cred-badges">
+          <span class="cred-badge"><span class="cb-icon">★</span>4.9/5 client rating</span>
+          <span class="cred-badge"><span class="cb-icon">🏆</span>22 certifications</span>
+          <span class="cred-badge"><span class="cb-icon">◆</span>5+ years shipping</span>
+          <span class="cred-badge"><span class="cb-icon">✓</span>30+ builds delivered</span>
+        </div>
+
         <p class="bio">5+ years building and shipping WordPress, Shopify, and React systems, then wiring them into n8n, Make, Zapier, and GoHighLevel automations with Claude &amp; OpenAI agents doing the lead qualification and CRM routing — so the sites don't just look good, they run themselves.</p>
 
         <div class="hero-flow">
@@ -1541,7 +1586,7 @@
       <div class="github-grid">
         <a class="github-card gh-tile-wide" href="https://github.com/gioshwua" target="_blank" rel="noopener" data-fallback="Kenneth's GitHub contribution calendar">
           <div class="gh-tile-top"><span class="gh-port"></span>contributions.node — last 12 months</div>
-          <img class="gh-heatmap-img" src="https://ghchart.rshah.org/8B6BFF/gioshwua" alt="Kenneth Reaño's GitHub contribution calendar heatmap" loading="lazy">
+          <img class="gh-heatmap-img" src="https://ghchart.rshah.org/8B6BFF/gioshwua" alt="Kenneth Reaño's GitHub contribution calendar heatmap" loading="lazy" decoding="async">
           <div class="gh-fallback">⌥ view live contribution calendar on GitHub →</div>
         </a>
 
@@ -1549,27 +1594,27 @@
 
         <a class="github-card" href="https://github.com/gioshwua" target="_blank" rel="noopener" data-fallback="Kenneth's GitHub streak stats">
           <div class="gh-tile-top"><span class="gh-port"></span>streak.node</div>
-          <img src="https://streak-stats.demolab.com/?user=gioshwua&theme=dark&hide_border=true&background=00000000&stroke=8B6BFF&ring=8B6BFF&fire=FFB020&currStreakLabel=E8EAF0&sideLabels=E8EAF0&dates=8992A8&sideNums=E8EAF0&currStreakNum=E8EAF0" alt="Kenneth Reaño's GitHub streak statistics" loading="lazy">
+          <img src="https://streak-stats.demolab.com/?user=gioshwua&theme=dark&hide_border=true&background=00000000&stroke=8B6BFF&ring=8B6BFF&fire=FFB020&currStreakLabel=E8EAF0&sideLabels=E8EAF0&dates=8992A8&sideNums=E8EAF0&currStreakNum=E8EAF0" alt="Kenneth Reaño's GitHub streak statistics" loading="lazy" decoding="async">
           <div class="gh-fallback">⌥ view live streak stats on GitHub →</div>
         </a>
         <div class="github-card gh-achievements-card">
           <div class="gh-tile-top"><span class="gh-port"></span>achievements.node</div>
           <div class="gh-achievements-row">
             <a class="gh-badge" href="https://github.com/gioshwua?achievement=pull-shark&tab=achievements" target="_blank" rel="noopener">
-              <img src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" alt="Pull Shark achievement" loading="lazy">
+              <img src="https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png" alt="Pull Shark achievement" loading="lazy" decoding="async">
               <span class="gh-badge-count">x2</span>
               <span class="gh-badge-label">Pull Shark</span>
             </a>
             <a class="gh-badge" href="https://github.com/gioshwua?achievement=pair-extraordinaire&tab=achievements" target="_blank" rel="noopener">
-              <img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" alt="Pair Extraordinaire achievement" loading="lazy">
+              <img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" alt="Pair Extraordinaire achievement" loading="lazy" decoding="async">
               <span class="gh-badge-label">Pair Extraordinaire</span>
             </a>
             <a class="gh-badge" href="https://github.com/gioshwua?achievement=yolo&tab=achievements" target="_blank" rel="noopener">
-              <img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" alt="YOLO achievement" loading="lazy">
+              <img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" alt="YOLO achievement" loading="lazy" decoding="async">
               <span class="gh-badge-label">YOLO</span>
             </a>
             <a class="gh-badge" href="https://github.com/gioshwua?achievement=quickdraw&tab=achievements" target="_blank" rel="noopener">
-              <img src="https://github.githubassets.com/assets/quickdraw-default-39c6aec8ff89.png" alt="Quickdraw achievement" loading="lazy">
+              <img src="https://github.githubassets.com/assets/quickdraw-default-39c6aec8ff89.png" alt="Quickdraw achievement" loading="lazy" decoding="async">
               <span class="gh-badge-label">Quickdraw</span>
             </a>
           </div>
