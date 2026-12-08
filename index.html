@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Kenneth Reaño</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2716%27%20fill=%27%230c0c0e%27/%3E%3Ctext%20x=%2732%27%20y=%2743%27%20text-anchor=%27middle%27%20font-family=%27Inter%2CHelvetica%2CArial%2Csans-serif%27%20font-size=%2730%27%20font-weight=%27700%27%20letter-spacing=%27-1%27%20fill=%27%23f4f4f5%27%3EKR%3C/text%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1816,13 +1817,24 @@ add_action('init', function () {
     if (name === "workflow") setStep(curStep);
   }
   function route() { show(location.hash.replace("#", "") || "home"); }
+  function cleanHome() { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  function goHome() {
+    if (location.hash) { try { history.pushState(null, "", location.pathname + location.search); } catch (e) { location.hash = ""; return; } }
+    show("home");
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href="#home"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); goHome();
+  });
+  if (location.hash === "#home") cleanHome();
   window.addEventListener("hashchange", route);
   menuBtn.addEventListener("click", function () {
     var open = rail.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.textContent = open ? "close" : "menu";
   });
-  function go(name) { if (location.hash === "#" + name) show(name); else location.hash = name; }
+  function go(name) { if (name === "home") goHome(); else if (location.hash === "#" + name) show(name); else location.hash = name; }
 
   /* ---------- home: counters + rotating words ---------- */
   function runCounters() {
